@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category — Veridica News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-date" id="header-date"></div>
+    <div class="header-trust"><span class="trust-dot"></span>All articles independently verified</div>
+  </div>
+  <div class="header-main">
+    <a href="index.html" style="text-decoration:none">
+      <div class="logo-wordmark">VERIDICA</div>
+      <div class="logo-tagline">News you can trust — or we don't publish it</div>
+    </a>
+    <div class="header-search">
+      <input type="text" id="search-input" placeholder="Search verified news…" autocomplete="off">
+      <button onclick="performSearch()">&#9906;</button>
+    </div>
+  </div>
+  <nav class="main-nav" id="main-nav">
+    <a href="index.html" class="nav-item">Home</a>
+    <a href="category.html?cat=politics" class="nav-item" data-cat="politics">Politics</a>
+    <a href="category.html?cat=technology" class="nav-item" data-cat="technology">Technology</a>
+    <a href="category.html?cat=health" class="nav-item" data-cat="health">Health</a>
+    <a href="category.html?cat=science" class="nav-item" data-cat="science">Science</a>
+    <a href="category.html?cat=world" class="nav-item" data-cat="world">World</a>
+    <a href="category.html?cat=business" class="nav-item" data-cat="business">Business</a>
+    <a href="about.html" class="nav-item">Our Standards</a>
+  </nav>
+</header>
+
+<div class="category-page">
+  <div class="category-page-header">
+    <h1 class="category-page-title" id="cat-title">Loading…</h1>
+    <span class="article-count" id="art-count"></span>
+  </div>
+  <div class="results-grid" id="results-grid">
+    <div class="result-card" style="color:#888;font-style:italic">Loading articles…</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-wordmark">VERIDICA</div>
+      <p>Zero tolerance for inaccurate information.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="category.html?cat=politics">Politics</a>
+        <a href="category.html?cat=technology">Technology</a>
+        <a href="category.html?cat=health">Health</a>
+        <a href="category.html?cat=science">Science</a>
+        <a href="category.html?cat=world">World</a>
+        <a href="category.html?cat=business">Business</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Veridica News</span>
+    <span>Built on truth</span>
+  </div>
+</footer>
+
+<script src="js/db.js"></script>
+<script>
+const CAT_COLORS = {politics:'tag-politics',technology:'tag-technology',health:'tag-health',science:'tag-science',world:'tag-world',business:'tag-business'};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const dateEl = document.getElementById('header-date');
+  if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase();
+
+  const si = document.getElementById('search-input');
+  if (si) si.addEventListener('keydown', e => { if(e.key==='Enter') performSearch(); });
+
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat') || '';
+
+  // Highlight active nav
+  document.querySelectorAll('[data-cat]').forEach(el => {
+    if (el.dataset.cat === cat) el.classList.add('active');
+  });
+
+  const title = document.getElementById('cat-title');
+  if (title) title.textContent = capitalize(cat);
+  document.title = `${capitalize(cat)} — Veridica News`;
+
+  const articles = VeridicaDB.getAll({ category: cat });
+  const count = document.getElementById('art-count');
+  if (count) count.textContent = `${articles.length} verified article${articles.length !== 1 ? 's' : ''}`;
+
+  const grid = document.getElementById('results-grid');
+  if (!articles.length) {
+    grid.innerHTML = `<div class="result-card" style="grid-column:1/-1;color:#888;font-style:italic;padding:40px;text-align:center">No ${capitalize(cat)} articles yet. Check back soon.</div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  articles.forEach(art => {
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.onclick = () => window.location.href = `article.html?id=${art.id}`;
+    const pub = new Date(art.publishedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    card.innerHTML = `
+      <span class="article-tag ${CAT_COLORS[art.category]||''}">${capitalize(art.category)}</span>
+      <h2 class="article-title" style="font-size:17px;margin-bottom:8px">${art.title}</h2>
+      <p style="font-size:13px;color:#666;line-height:1.5;margin-bottom:10px">${art.excerpt || ''}</p>
+      <div class="article-meta">
+        <span class="verified-badge">Verified</span>
+        <span>${pub}</span>
+        <span class="source-count">${art.sources ? art.sources.length : 0} sources</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+});
+
+function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+function performSearch() {
+  const q = document.getElementById('search-input')?.value?.trim();
+  if (q) window.location.href = `search.html?q=${encodeURIComponent(q)}`;
+}
+</script>
+</body>
+</html>

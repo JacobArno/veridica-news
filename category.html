@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veridica News — Truth, Verified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-date" id="header-date"></div>
+    <div class="header-trust">
+      <span class="trust-dot"></span>
+      All articles independently verified
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="logo-block">
+      <div class="logo-wordmark">VERIDICA</div>
+      <div class="logo-tagline">News you can trust — or we don't publish it</div>
+    </div>
+    <div class="header-search">
+      <input type="text" id="search-input" placeholder="Search verified news…" autocomplete="off">
+      <button onclick="performSearch()">&#9906;</button>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <a href="index.html" class="nav-item active">Home</a>
+    <a href="category.html?cat=politics" class="nav-item">Politics</a>
+    <a href="category.html?cat=technology" class="nav-item">Technology</a>
+    <a href="category.html?cat=health" class="nav-item">Health</a>
+    <a href="category.html?cat=science" class="nav-item">Science</a>
+    <a href="category.html?cat=world" class="nav-item">World</a>
+    <a href="category.html?cat=business" class="nav-item">Business</a>
+    <a href="about.html" class="nav-item">Our Standards</a>
+  </nav>
+</header>
+
+<!-- BREAKING TICKER -->
+<div class="ticker-bar">
+  <span class="ticker-label">LATEST</span>
+  <div class="ticker-track" id="ticker-track">
+    <span id="ticker-text">Loading latest verified headlines…</span>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<main class="site-main">
+  <section class="hero-grid" id="hero-grid">
+    <div class="hero-loading">Loading today's verified articles…</div>
+  </section>
+
+  <!-- CATEGORY STRIPS -->
+  <section class="category-strip" id="strip-politics">
+    <div class="strip-header">
+      <h2 class="strip-title">Politics</h2>
+      <a href="category.html?cat=politics" class="strip-more">All Politics →</a>
+    </div>
+    <div class="strip-cards" id="cards-politics"></div>
+  </section>
+
+  <section class="category-strip" id="strip-technology">
+    <div class="strip-header">
+      <h2 class="strip-title">Technology</h2>
+      <a href="category.html?cat=technology" class="strip-more">All Technology →</a>
+    </div>
+    <div class="strip-cards" id="cards-technology"></div>
+  </section>
+
+  <section class="category-strip" id="strip-health">
+    <div class="strip-header">
+      <h2 class="strip-title">Health</h2>
+      <a href="category.html?cat=health" class="strip-more">All Health →</a>
+    </div>
+    <div class="strip-cards" id="cards-health"></div>
+  </section>
+
+  <section class="category-strip" id="strip-science">
+    <div class="strip-header">
+      <h2 class="strip-title">Science</h2>
+      <a href="category.html?cat=science" class="strip-more">All Science →</a>
+    </div>
+    <div class="strip-cards" id="cards-science"></div>
+  </section>
+
+  <div class="two-col-strips">
+    <section class="category-strip half" id="strip-world">
+      <div class="strip-header">
+        <h2 class="strip-title">World</h2>
+        <a href="category.html?cat=world" class="strip-more">All →</a>
+      </div>
+      <div class="strip-cards list-mode" id="cards-world"></div>
+    </section>
+    <section class="category-strip half" id="strip-business">
+      <div class="strip-header">
+        <h2 class="strip-title">Business</h2>
+        <a href="category.html?cat=business" class="strip-more">All →</a>
+      </div>
+      <div class="strip-cards list-mode" id="cards-business"></div>
+    </section>
+  </div>
+</main>
+
+<!-- VERIFICATION EXPLAINER -->
+<section class="verify-section">
+  <div class="verify-inner">
+    <h2 class="verify-heading">How we verify every article</h2>
+    <div class="verify-steps">
+      <div class="verify-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Primary Source</div>
+        <div class="step-desc">Every claim is traced to an official document, peer-reviewed study, or on-record statement. No unnamed sources.</div>
+      </div>
+      <div class="verify-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Cross-Reference</div>
+        <div class="step-desc">Each story is matched against at least two independent sources before it enters the review queue.</div>
+      </div>
+      <div class="verify-step">
+        <div class="step-num">03</div>
+        <div class="step-title">AI Fact-Check</div>
+        <div class="step-desc">Our AI pipeline flags unverified claims, speculative language, and statistical misrepresentations automatically.</div>
+      </div>
+      <div class="verify-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Editor Approval</div>
+        <div class="step-desc">A human editor reviews and approves every article. Nothing publishes without sign-off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-wordmark">VERIDICA</div>
+      <p>Zero tolerance for inaccurate information.<br>Every article verified before publication.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="category.html?cat=politics">Politics</a>
+        <a href="category.html?cat=technology">Technology</a>
+        <a href="category.html?cat=health">Health</a>
+        <a href="category.html?cat=science">Science</a>
+        <a href="category.html?cat=world">World</a>
+        <a href="category.html?cat=business">Business</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="about.html">Our Standards</a>
+        <a href="about.html#corrections">Corrections</a>
+        <a href="about.html#team">Editorial Team</a>
+        <a href="about.html#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Verified Stats</h4>
+        <div class="footer-stat"><span id="stat-total">0</span> articles published</div>
+        <div class="footer-stat"><span style="color:#2ecc71">0</span> unverified published</div>
+        <div class="footer-stat">Archive from launch</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Veridica News</span>
+    <span>Built on truth</span>
+  </div>
+</footer>
+
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

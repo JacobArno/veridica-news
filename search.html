@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Standards — Veridica News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-date" id="header-date"></div>
+    <div class="header-trust"><span class="trust-dot"></span>All articles independently verified</div>
+  </div>
+  <div class="header-main">
+    <a href="index.html" style="text-decoration:none">
+      <div class="logo-wordmark">VERIDICA</div>
+      <div class="logo-tagline">News you can trust — or we don't publish it</div>
+    </a>
+  </div>
+  <nav class="main-nav">
+    <a href="index.html" class="nav-item">Home</a>
+    <a href="category.html?cat=politics" class="nav-item">Politics</a>
+    <a href="category.html?cat=technology" class="nav-item">Technology</a>
+    <a href="category.html?cat=health" class="nav-item">Health</a>
+    <a href="category.html?cat=science" class="nav-item">Science</a>
+    <a href="category.html?cat=world" class="nav-item">World</a>
+    <a href="category.html?cat=business" class="nav-item">Business</a>
+    <a href="about.html" class="nav-item active">Our Standards</a>
+  </nav>
+</header>
+
+<div class="about-page">
+  <span class="article-tag">Editorial Policy</span>
+  <h1>Our Standards</h1>
+  <p style="font-size:20px;color:#444;font-style:italic;margin-top:8px">Veridica News was founded on a single, non-negotiable principle: if we cannot verify it, we do not publish it.</p>
+
+  <h2>The Verification Pipeline</h2>
+  <p>Every article published on Veridica News passes through a four-stage verification process before it reaches you:</p>
+  <ul>
+    <li><strong>Stage 1 — Primary Source Confirmation:</strong> The reporter must identify and link the original source — an official document, peer-reviewed study, government statement, or named, on-record individual. Unnamed sources are not permitted.</li>
+    <li><strong>Stage 2 — Cross-Reference Check:</strong> Every claim in the article must be matched against at least two independent sources. No single-source stories are published.</li>
+    <li><strong>Stage 3 — AI-Assisted Fact-Check:</strong> Our automated pipeline scans every draft for unverified claims, speculative language, statistical misrepresentation, and logical inconsistencies before it reaches an editor.</li>
+    <li><strong>Stage 4 — Senior Editor Approval:</strong> A human editor reviews the full verification record and gives final sign-off. No article publishes without this step.</li>
+  </ul>
+
+  <h2>Source Credibility Tiers</h2>
+  <p>We classify sources into three tiers, which determine the verification burden:</p>
+  <ul>
+    <li><strong>Tier 1 (Highest):</strong> Government documents, peer-reviewed academic journals, official organizational statements, primary legal filings. One confirmation required.</li>
+    <li><strong>Tier 2:</strong> Established news organizations with editorial standards, recognized industry reports, named expert statements on record. Two independent confirmations required.</li>
+    <li><strong>Tier 3:</strong> Any other source. Three independent confirmations required, and the editorial team may decline publication if verification cannot be achieved.</li>
+  </ul>
+
+  <h2 id="corrections">Corrections Policy</h2>
+  <p>When we make a mistake — factual, contextual, or typographical — we correct it promptly, transparently, and permanently. Corrections are never deleted; they are appended to the original article and listed in the public record below.</p>
+  <p>To report an error, contact our editorial desk at <strong>corrections@veridica.news</strong>. We commit to a response within 24 hours and a correction decision within 48 hours.</p>
+
+  <table class="corrections-table" id="corrections-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Article</th>
+        <th>Nature of Correction</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="corrections-tbody">
+      <tr><td colspan="4" style="padding:20px;text-align:center;color:#888;font-style:italic">No corrections on record. We intend to keep it that way.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="team">Editorial Team</h2>
+  <p>Veridica News is operated by a dedicated editorial team committed to factual, non-partisan journalism. Our editors have backgrounds in investigative journalism, fact-checking, data verification, and public policy.</p>
+  <p>All editorial decisions are made independently of advertisers, investors, and third parties. We do not accept sponsored content or paid placements.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>For editorial inquiries, corrections, or tips:</p>
+  <ul>
+    <li>Editorial: <strong>editorial@veridica.news</strong></li>
+    <li>Corrections: <strong>corrections@veridica.news</strong></li>
+    <li>Tips: <strong>tips@veridica.news</strong></li>
+  </ul>
+  <p style="margin-top:24px;font-size:14px;color:#888">Veridica News is committed to operating with the highest standards of journalistic integrity. If you believe we have fallen short, we want to know.</p>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-wordmark">VERIDICA</div>
+      <p>Zero tolerance for inaccurate information.<br>Every article verified before publication.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Veridica News</span>
+    <span>Built on truth</span>
+  </div>
+</footer>
+<script>
+document.getElementById('header-date').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase();
+</script>
+</body>
+</html>
